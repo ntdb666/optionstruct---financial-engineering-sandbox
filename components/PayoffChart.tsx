@@ -15,6 +15,8 @@ import { generateChartData, calculateChartBounds } from '../utils/finance';
 
 interface Props {
   strategies: Strategy[];
+  showAllStrikes: boolean;
+  showBreakeven: boolean;
 }
 
 // Static configuration objects to prevent re-creation on every render
@@ -52,7 +54,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
   return null;
 };
 
-export const PayoffChart: React.FC<Props> = ({ strategies }) => {
+export const PayoffChart: React.FC<Props> = ({ strategies, showAllStrikes, showBreakeven }) => {
   const [animationKey, setAnimationKey] = useState(0);
 
   // Trigger re-animation when strategies change
@@ -105,6 +107,45 @@ export const PayoffChart: React.FC<Props> = ({ strategies }) => {
     return [-limit, limit];
   }, [data, visibleStrategies]);
 
+  // Collect strike prices to display
+  const strikePrices = useMemo(() => {
+    if (!showAllStrikes) return [];
+
+    const strikes: Array<{ price: number; color: string; strategyName: string }> = [];
+    strategies.forEach(strategy => {
+      if (strategy.isVisible && strategy.showStrikes) {
+        strategy.legs.forEach(leg => {
+          strikes.push({
+            price: leg.strike,
+            color: strategy.color,
+            strategyName: strategy.name
+          });
+        });
+      }
+    });
+    return strikes;
+  }, [strategies, showAllStrikes]);
+
+  // Calculate breakeven points (where totalPnL crosses 0)
+  const breakevenPoints = useMemo(() => {
+    if (!showBreakeven || data.length < 2) return [];
+
+    const points: number[] = [];
+    for (let i = 0; i < data.length - 1; i++) {
+      const current = data[i];
+      const next = data[i + 1];
+
+      // Check if totalPnL crosses zero between these two points
+      if ((current.totalPnL <= 0 && next.totalPnL >= 0) || (current.totalPnL >= 0 && next.totalPnL <= 0)) {
+        // Linear interpolation to find exact breakeven price
+        const ratio = Math.abs(current.totalPnL) / (Math.abs(current.totalPnL) + Math.abs(next.totalPnL));
+        const breakevenPrice = current.price + ratio * (next.price - current.price);
+        points.push(breakevenPrice);
+      }
+    }
+    return points;
+  }, [data, showBreakeven]);
+
   return (
     <div className="w-full h-full bg-slate-900 rounded-lg p-4 relative">
       <h2 className="text-slate-400 text-sm absolute top-4 left-4 z-10 font-mono tracking-wider">盈亏图 (PAYOFF DIAGRAM)</h2>
@@ -148,6 +189,44 @@ export const PayoffChart: React.FC<Props> = ({ strategies }) => {
             <Tooltip content={<CustomTooltip />} />
 
             <ReferenceLine y={0} stroke="#cbd5e1" strokeWidth={2} />
+
+            {/* Strike Price Reference Lines */}
+            {strikePrices.map((strike, index) => (
+              <ReferenceLine
+                key={`strike-${index}-${strike.price}`}
+                x={strike.price}
+                stroke={strike.color}
+                strokeDasharray="5 5"
+                strokeWidth={1.5}
+                opacity={0.6}
+                label={{
+                  value: `K=$${strike.price}`,
+                  position: 'top',
+                  fill: strike.color,
+                  fontSize: 11,
+                  fontWeight: 'bold'
+                }}
+              />
+            ))}
+
+            {/* Breakeven Points Reference Lines */}
+            {breakevenPoints.map((bep, index) => (
+              <ReferenceLine
+                key={`bep-${index}-${bep}`}
+                x={bep}
+                stroke="#fbbf24"
+                strokeDasharray="3 3"
+                strokeWidth={2}
+                opacity={0.8}
+                label={{
+                  value: `BEP: $${bep.toFixed(1)}`,
+                  position: 'top',
+                  fill: '#fbbf24',
+                  fontSize: 11,
+                  fontWeight: 'bold'
+                }}
+              />
+            ))}
 
             {/* Render Strategy Curves */}
             {strategies.map((strategy) => (

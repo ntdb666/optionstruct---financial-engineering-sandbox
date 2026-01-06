@@ -46,6 +46,7 @@ export const STRATEGY_TEMPLATES: StrategyTemplate[] = [
       color: COLORS[0],
       isVisible: true,
       showLegs: false,
+      showStrikes: false,
       legs: [createLeg(OptionType.Call, PositionType.Long, spot, 5)]
     })
   },
@@ -59,6 +60,7 @@ export const STRATEGY_TEMPLATES: StrategyTemplate[] = [
       color: COLORS[1],
       isVisible: true,
       showLegs: false,
+      showStrikes: false,
       legs: [
         createLeg(OptionType.Call, PositionType.Long, spot, 7),      // 付7
         createLeg(OptionType.Call, PositionType.Short, spot + 10, 2) // 收2，净成本5，对称
@@ -75,6 +77,7 @@ export const STRATEGY_TEMPLATES: StrategyTemplate[] = [
       color: COLORS[2],
       isVisible: true,
       showLegs: false,
+      showStrikes: false,
       legs: [
         createLeg(OptionType.Put, PositionType.Long, spot - 10, 2),  // 付2
         createLeg(OptionType.Put, PositionType.Short, spot, 7)       // 收7，净收入5，对称
@@ -91,6 +94,7 @@ export const STRATEGY_TEMPLATES: StrategyTemplate[] = [
       color: COLORS[3],
       isVisible: true,
       showLegs: false,
+      showStrikes: false,
       legs: [
         createLeg(OptionType.Put, PositionType.Long, spot, 7),       // 付7
         createLeg(OptionType.Put, PositionType.Short, spot - 10, 2)  // 收2，净成本5，对称
@@ -107,6 +111,7 @@ export const STRATEGY_TEMPLATES: StrategyTemplate[] = [
       color: COLORS[4],
       isVisible: true,
       showLegs: false,
+      showStrikes: false,
       legs: [
         createLeg(OptionType.Call, PositionType.Short, spot, 7),     // 收7
         createLeg(OptionType.Call, PositionType.Long, spot + 10, 2)  // 付2，净收入5，对称
@@ -123,6 +128,7 @@ export const STRATEGY_TEMPLATES: StrategyTemplate[] = [
       color: COLORS[5],
       isVisible: true,
       showLegs: false,
+      showStrikes: false,
       legs: [
         createLeg(OptionType.Call, PositionType.Long, spot, 5),
         createLeg(OptionType.Put, PositionType.Long, spot, 5)
@@ -139,6 +145,7 @@ export const STRATEGY_TEMPLATES: StrategyTemplate[] = [
       color: COLORS[6],
       isVisible: true,
       showLegs: false,
+      showStrikes: false,
       legs: [
         createLeg(OptionType.Call, PositionType.Long, spot, 5),  // ATM Call 付5
         createLeg(OptionType.Put, PositionType.Short, spot, 5)   // ATM Put 收5，平价关系，净成本0
@@ -161,6 +168,7 @@ export const STRATEGY_TEMPLATES: StrategyTemplate[] = [
       color: COLORS[7],
       isVisible: true,
       showLegs: false,
+      showStrikes: false,
       legs: [
         createLeg(OptionType.Call, PositionType.Long, spot - 10, 10),  // ITM Call
         createLeg(OptionType.Call, PositionType.Short, spot, 5, 2),   // ATM Call x2
@@ -178,6 +186,7 @@ export const STRATEGY_TEMPLATES: StrategyTemplate[] = [
       color: COLORS[8],
       isVisible: true,
       showLegs: false,
+      showStrikes: false,
       legs: [
         createLeg(OptionType.Put, PositionType.Long, spot - 10, 2),   // OTM Put
         createLeg(OptionType.Put, PositionType.Short, spot, 5, 2),    // ATM Put x2
@@ -195,6 +204,7 @@ export const STRATEGY_TEMPLATES: StrategyTemplate[] = [
       color: COLORS[9],
       isVisible: true,
       showLegs: false,
+      showStrikes: false,
       legs: [
         createLeg(OptionType.Put, PositionType.Long, spot - 10, 2),   // OTM Put保护
         createLeg(OptionType.Put, PositionType.Short, spot, 6),       // ATM Put卖出
@@ -213,6 +223,7 @@ export const STRATEGY_TEMPLATES: StrategyTemplate[] = [
       color: COLORS[0],
       isVisible: true,
       showLegs: false,
+      showStrikes: false,
       legs: [
         createLeg(OptionType.Call, PositionType.Long, spot - 10, 8),
         createLeg(OptionType.Call, PositionType.Short, spot, 3, 2),
@@ -232,6 +243,7 @@ export const STRATEGY_TEMPLATES: StrategyTemplate[] = [
       color: COLORS[1],
       isVisible: true,
       showLegs: false,
+      showStrikes: false,
       legs: [
         createLeg(OptionType.Call, PositionType.Long, spot - 15, 12),  // 深度ITM
         createLeg(OptionType.Call, PositionType.Short, spot - 5, 7),   // 轻度ITM
@@ -250,6 +262,7 @@ export const STRATEGY_TEMPLATES: StrategyTemplate[] = [
       color: COLORS[2],
       isVisible: true,
       showLegs: false,
+      showStrikes: false,
       legs: [
         createLeg(OptionType.Put, PositionType.Long, spot - 15, 1),   // 远端Put保护
         createLeg(OptionType.Put, PositionType.Short, spot - 5, 3),   // 近端Put卖出
@@ -270,6 +283,7 @@ export const STRATEGY_TEMPLATES: StrategyTemplate[] = [
       color: COLORS[3],
       isVisible: true,
       showLegs: false,
+      showStrikes: false,
       legs: [
         createLeg(OptionType.Call, PositionType.Long, spot, 5),
         createLeg(OptionType.Call, PositionType.Short, spot + 10, 2, 2),
@@ -286,6 +300,7 @@ export const STRATEGY_TEMPLATES: StrategyTemplate[] = [
       color: COLORS[4],
       isVisible: true,
       showLegs: false,
+      showStrikes: false,
       legs: [
         createLeg(OptionType.Call, PositionType.Short, spot, 5),
         createLeg(OptionType.Call, PositionType.Long, spot + 10, 2, 2),
@@ -304,6 +319,7 @@ export const STRATEGY_TEMPLATES: StrategyTemplate[] = [
       color: COLORS[5],
       isVisible: true,
       showLegs: false,
+      showStrikes: false,
       legs: [
         createLeg(OptionType.Call, PositionType.Long, spot - 10, 8),
         createLeg(OptionType.Call, PositionType.Short, spot, 3),
@@ -321,6 +337,7 @@ export const STRATEGY_TEMPLATES: StrategyTemplate[] = [
       color: COLORS[6],
       isVisible: true,
       showLegs: false,
+      showStrikes: false,
       legs: [
         createLeg(OptionType.Call, PositionType.Long, spot - 10, 8),
         createLeg(OptionType.Call, PositionType.Short, spot + 5, 2),
@@ -343,6 +360,7 @@ export const STRATEGY_TEMPLATES: StrategyTemplate[] = [
       color: COLORS[7],
       isVisible: true,
       showLegs: false,
+      showStrikes: false,
       legs: [
         createLeg(OptionType.Call, PositionType.Short, spot, 2), // Near term (decayed)
         createLeg(OptionType.Call, PositionType.Long, spot, 4),  // Far term (holds value)
@@ -359,6 +377,7 @@ export const STRATEGY_TEMPLATES: StrategyTemplate[] = [
       color: COLORS[8],
       isVisible: true,
       showLegs: false,
+      showStrikes: false,
       legs: [
         createLeg(OptionType.Call, PositionType.Short, spot + 10, 1),
         createLeg(OptionType.Call, PositionType.Long, spot, 5),
@@ -377,6 +396,7 @@ export const STRATEGY_TEMPLATES: StrategyTemplate[] = [
       color: COLORS[9],
       isVisible: true,
       showLegs: false,
+      showStrikes: false,
       legs: [
         // Bull Call Spread: K1=90, K2=110
         createLeg(OptionType.Call, PositionType.Long, spot - 10, 12),   // 买Call@90

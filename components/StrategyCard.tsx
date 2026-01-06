@@ -1,6 +1,6 @@
 import React from 'react';
 import { Strategy, OptionLeg, OptionType, PositionType } from '../types';
-import { Trash2, Eye, EyeOff, Plus, X, Layers } from 'lucide-react';
+import { Trash2, Eye, EyeOff, Plus, X, Layers, MapPin } from 'lucide-react';
 
 interface Props {
   strategy: Strategy;
@@ -66,6 +66,15 @@ export const StrategyCard: React.FC<Props> = ({ strategy, onUpdate, onDelete }) 
             title="显示/隐藏单腿组成 (积木分解)"
           >
             <Layers size={16} />
+          </button>
+
+          {/* Toggle Strike Lines Visibility */}
+          <button
+            onClick={() => onUpdate({ ...strategy, showStrikes: !strategy.showStrikes })}
+            className={`p-1.5 rounded-md transition-colors ${strategy.showStrikes ? 'text-orange-400 bg-orange-400/10' : 'text-slate-600 hover:text-slate-400'}`}
+            title="显示/隐藏执行价线"
+          >
+            <MapPin size={16} />
           </button>
 
           <button

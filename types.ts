@@ -24,6 +24,7 @@ export interface Strategy {
   legs: OptionLeg[];
   isVisible: boolean; // Is the strategy's total curve visible?
   showLegs: boolean; // Are the individual leg curves visible?
+  showStrikes?: boolean; // Are the strike price reference lines visible?
 }
 
 export interface ChartDataPoint {
