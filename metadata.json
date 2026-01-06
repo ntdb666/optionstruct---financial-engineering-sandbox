@@ -1,0 +1,5 @@
+{
+  "name": "OptionStruct - Financial Engineering Sandbox",
+  "description": "A visual tool for financial engineering students to build, combine, and analyze option strategies (Bull, Bear, Butterfly, etc.) with dynamic payoff diagrams.",
+  "requestFramePermissions": []
+}
