@@ -15,7 +15,7 @@ export const calculateLegPnL = (leg: OptionLeg, priceAtExpiration: number): numb
   // Cost basis (premium paid or received)
   // If Long: We pay premium (-). PnL = Intrinsic - Premium
   // If Short: We receive premium (+). PnL = Premium - Intrinsic
-  
+
   const cost = leg.premium;
   let pnlPerUnit = 0;
 
@@ -40,7 +40,7 @@ export const calculateStrategyPnL = (strategy: Strategy, priceAtExpiration: numb
  */
 export const calculateChartBounds = (strategies: Strategy[]): ChartBounds => {
   const allStrikes = strategies.flatMap(s => s.legs.map(l => l.strike));
-  
+
   if (allStrikes.length === 0) {
     return { min: 80, max: 120 }; // Default if empty
   }
@@ -49,24 +49,25 @@ export const calculateChartBounds = (strategies: Strategy[]): ChartBounds => {
   const maxStrike = Math.max(...allStrikes);
   const spread = maxStrike - minStrike || 20; // Default spread if only one strike
 
-  // Add padding around the strikes
+  // Reduced padding from 50% to 30% for tighter, more focused display
   return {
-    min: Math.max(0, Math.floor(minStrike - spread * 0.5)),
-    max: Math.ceil(maxStrike + spread * 0.5)
+    min: Math.max(0, Math.floor(minStrike - spread * 0.3)),
+    max: Math.ceil(maxStrike + spread * 0.3)
   };
 };
 
 /**
  * Generates the data array for the Recharts graph.
+ * Increased steps to 200 for smoother curves, especially around strike prices.
  */
-export const generateChartData = (strategies: Strategy[], bounds: ChartBounds, steps = 100): ChartDataPoint[] => {
+export const generateChartData = (strategies: Strategy[], bounds: ChartBounds, steps = 200): ChartDataPoint[] => {
   const data: ChartDataPoint[] = [];
   const stepSize = (bounds.max - bounds.min) / steps;
 
   for (let i = 0; i <= steps; i++) {
     const price = Number((bounds.min + i * stepSize).toFixed(2));
     const point: ChartDataPoint = { price, totalPnL: 0 };
-    
+
     let totalPnL = 0;
 
     strategies.forEach(strategy => {
@@ -79,7 +80,7 @@ export const generateChartData = (strategies: Strategy[], bounds: ChartBounds, s
       // If specific legs are requested to be shown
       if (strategy.showLegs) {
         strategy.legs.forEach(leg => {
-           point[`${strategy.id}_${leg.id}`] = calculateLegPnL(leg, price);
+          point[`${strategy.id}_${leg.id}`] = calculateLegPnL(leg, price);
         });
       }
     });

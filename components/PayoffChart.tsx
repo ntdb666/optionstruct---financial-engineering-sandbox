@@ -18,7 +18,8 @@ interface Props {
 }
 
 // Static configuration objects to prevent re-creation on every render
-const CHART_MARGINS = { top: 40, right: 30, left: 20, bottom: 20 };
+// Optimized margins for maximum chart area while maintaining readability
+const CHART_MARGINS = { top: 25, right: 20, left: 10, bottom: 15 };
 const AXIS_TICK_STYLE = { fill: '#94a3b8', fontSize: 12 };
 const X_AXIS_LABEL_STYLE = { value: '到期标的价格 (Underlying Price)', position: 'insideBottom' as const, fill: '#94a3b8', offset: -10 };
 
@@ -83,12 +84,22 @@ export const PayoffChart: React.FC<Props> = ({ strategies }) => {
         if (typeof val === 'number' && !isNaN(val) && val > maxAbsValue) {
           maxAbsValue = val;
         }
+
+        // Also check individual legs if they are visible
+        if (s.showLegs) {
+          s.legs.forEach(leg => {
+            const legVal = Math.abs(point[`${s.id}_${leg.id}`]);
+            if (typeof legVal === 'number' && !isNaN(legVal) && legVal > maxAbsValue) {
+              maxAbsValue = legVal;
+            }
+          });
+        }
       });
     });
 
-    // Add 10% padding for aesthetics, or minimum 50
-    // Ensure limit is a finite number
-    let limit = Math.max(maxAbsValue * 1.1, 50);
+    // Reduced padding from 10% to 5% for tighter fit
+    // Dynamic minimum: 20% of maxAbsValue or at least 10
+    let limit = Math.max(maxAbsValue * 1.05, Math.max(maxAbsValue * 0.2, 10));
     if (!isFinite(limit)) limit = 1000;
 
     return [-limit, limit];
@@ -122,9 +133,17 @@ export const PayoffChart: React.FC<Props> = ({ strategies }) => {
             <YAxis
               stroke="#94a3b8"
               tick={AXIS_TICK_STYLE}
-              tickFormatter={(val) => `$${val}`}
+              tickFormatter={(val) => {
+                // Format tick values: integers without decimals, others with appropriate precision
+                const numVal = Number(val);
+                if (Math.abs(numVal) < 0.01) return '$0';
+                if (Number.isInteger(numVal)) return `$${numVal}`;
+                return `$${numVal.toFixed(1)}`;
+              }}
               domain={yDomain}
               allowDataOverflow={false}
+              width={60}
+              label={{ value: '盈亏 (P&L)', angle: -90, position: 'insideLeft', fill: '#94a3b8', offset: 10 }}
             />
             <Tooltip content={<CustomTooltip />} />
 
